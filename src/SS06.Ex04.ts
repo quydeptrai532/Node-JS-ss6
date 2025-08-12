@@ -1,0 +1,40 @@
+interface Geometry {
+    calculateArea(): number;
+    calculatePerimeter(): number;
+}
+
+class Circle implements Geometry {
+    private radius: number;
+    constructor(radius: number) {
+        this.radius = radius;
+    }
+    calculateArea(): number {
+        return Math.PI * this.radius * this.radius; 
+    }
+    calculatePerimeter(): number {
+        return 2 * Math.PI * this.radius; 
+    }
+}
+
+class Rectangle1 implements Geometry {
+    private width: number;
+    private height: number;
+    constructor(width: number, height: number) {
+        this.width = width;
+        this.height = height;
+    }
+    calculateArea(): number {
+        return this.width * this.height; 
+    }
+    calculatePerimeter(): number {
+        return 2 * (this.width + this.height); 
+    }
+}
+
+const circle = new Circle(3);
+console.log("Circle area:", circle.calculateArea());
+console.log("Circle perimeter:", circle.calculatePerimeter());
+
+const rectangle = new Rectangle1(4, 5);
+console.log("Rectangle area:", rectangle.calculateArea());
+console.log("Rectangle perimeter:", rectangle.calculatePerimeter());
